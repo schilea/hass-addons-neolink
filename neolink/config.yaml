@@ -1,0 +1,23 @@
+name: "Neolink RTSP Bridge"
+description: "RTSP/MQTT bridge for Reolink IP cameras (based on victorpicaud/neolink)"
+version: "1.0.0"
+slug: "neolink_bridge"
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+ports:
+  8554/tcp: 8554
+ports_description:
+  8554/tcp: "RTSP"
+map:
+  - config
+options:
+  mode: rtsp
+  log: info
+schema:
+  mode: list(rtsp|mqtt|dual)
+  log: list(info|warn|error|debug)
